@@ -3,7 +3,7 @@ import {
   ArrowRight,
   Check,
   Copy,
-  Globe,
+  Keyboard,
   Layers,
   Lock,
   Pencil,
@@ -55,7 +55,7 @@ const steps = [
   {
     step: "02",
     title: "Tune platform & voice",
-    body: "Pick the network, tone, output language, and how many variations you want — Postly aligns length and style to each.",
+    body: "Pick the network, tone, and how many variations you want — Postly aligns length and style to each.",
   },
   {
     step: "03",
@@ -241,15 +241,15 @@ export default function HomePage() {
             <Card className="rounded-2xl border-border/60 bg-card/90 shadow-sm">
               <CardContent className="flex gap-4 p-6">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Globe className="size-5" aria-hidden />
+                  <Keyboard className="size-5" aria-hidden />
                 </span>
                 <div>
                   <h3 className="font-semibold tracking-tight">
-                    Multi-language output
+                    Keyboard shortcuts
                   </h3>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Pick the language your audience reads — generation and
-                    per-card rewrites follow it consistently.
+                    Use Cmd or Ctrl + Enter in the generator to run a batch
+                    without reaching for the mouse.
                   </p>
                 </div>
               </CardContent>

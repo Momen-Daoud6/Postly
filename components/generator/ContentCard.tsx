@@ -34,7 +34,6 @@ export function ContentCard({
   idea,
   platform,
   tone,
-  language,
   globalLoading,
 }: {
   index: number;
@@ -43,7 +42,6 @@ export function ContentCard({
   idea: string;
   platform: GenerateRequest["platform"];
   tone: GenerateRequest["tone"];
-  language: GenerateRequest["language"];
   globalLoading?: boolean;
 }) {
   const [busy, setBusy] = useState(false);
@@ -64,7 +62,6 @@ export function ContentCard({
           instruction,
           platform,
           tone,
-          language,
           topic: idea,
         } satisfies RewriteRequest),
       });

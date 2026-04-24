@@ -8,8 +8,6 @@ export type DraftSnapshot = {
   idea: string;
   platform: string;
   tone: string;
-  /** Added in a later version; missing on older drafts defaults to English in UI. */
-  language?: string;
   count: 3 | 5 | 7;
   variations: string[];
 };

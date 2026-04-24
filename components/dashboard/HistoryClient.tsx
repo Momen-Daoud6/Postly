@@ -45,9 +45,6 @@ export function HistoryClient() {
               <Badge variant="outline" className="rounded-lg">
                 {entry.tone}
               </Badge>
-              <Badge variant="outline" className="rounded-lg font-normal">
-                {entry.language ?? "English"}
-              </Badge>
               <span className="text-xs text-muted-foreground">
                 {new Date(entry.createdAt).toLocaleString(undefined, {
                   dateStyle: "medium",

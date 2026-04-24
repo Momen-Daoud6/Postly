@@ -11,7 +11,6 @@ import { PromptInput } from "@/components/generator/PromptInput";
 import { IdeaExamples } from "@/components/generator/IdeaExamples";
 import { PlatformSelector } from "@/components/generator/PlatformSelector";
 import { ToneSelector } from "@/components/generator/ToneSelector";
-import { LanguageSelector } from "@/components/generator/LanguageSelector";
 import { VariationCountSelector } from "@/components/generator/VariationCountSelector";
 import { GenerateButton } from "@/components/generator/GenerateButton";
 import { ContentCard } from "@/components/generator/ContentCard";
@@ -24,7 +23,6 @@ import {
   useDraftPersistence,
 } from "@/hooks/useDraftPersistence";
 import type { GenerateRequest } from "@/lib/schemas";
-import { OUTPUT_LANGUAGES } from "@/lib/languages";
 import { cn } from "@/lib/utils";
 
 type MobileTab = "input" | "results";
@@ -34,8 +32,6 @@ export function GeneratorView() {
   const [platform, setPlatform] =
     useState<GenerateRequest["platform"]>("Instagram");
   const [tone, setTone] = useState<GenerateRequest["tone"]>("Professional");
-  const [language, setLanguage] =
-    useState<GenerateRequest["language"]>("English");
   const [count, setCount] = useState<GenerateRequest["count"]>(5);
   const [mobileTab, setMobileTab] = useState<MobileTab>("input");
   const [hydrated, setHydrated] = useState(false);
@@ -67,12 +63,6 @@ export function GeneratorView() {
         if (d.tone && tones.includes(d.tone as GenerateRequest["tone"])) {
           setTone(d.tone as GenerateRequest["tone"]);
         }
-        if (
-          typeof d.language === "string" &&
-          (OUTPUT_LANGUAGES as readonly string[]).includes(d.language)
-        ) {
-          setLanguage(d.language as GenerateRequest["language"]);
-        }
         if (d.count === 3 || d.count === 5 || d.count === 7) setCount(d.count);
         if (Array.isArray(d.variations) && d.variations.length) {
           setVariations(
@@ -88,7 +78,6 @@ export function GeneratorView() {
     idea,
     platform,
     tone,
-    language,
     count,
     variations,
   });
@@ -102,7 +91,6 @@ export function GeneratorView() {
       idea: idea.trim(),
       platform,
       tone,
-      language,
       count,
     };
     const next = await generate(payload);
@@ -113,7 +101,6 @@ export function GeneratorView() {
         idea: payload.idea,
         platform: payload.platform,
         tone: payload.tone,
-        language: payload.language,
         count: payload.count,
         variations: next,
       });
@@ -124,7 +111,7 @@ export function GeneratorView() {
         setMobileTab("results");
       }
     }
-  }, [idea, platform, tone, language, count, generate]);
+  }, [idea, platform, tone, count, generate]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -155,8 +142,7 @@ export function GeneratorView() {
         </CardTitle>
         <p className="text-sm text-muted-foreground">
           Describe your idea in plain English (goal, audience, dates, CTA). Pick
-          platform, tone, and output language — Postly drafts longer,
-          ready-to-edit posts.
+          platform and tone — Postly drafts longer, ready-to-edit posts.
         </p>
       </CardHeader>
       <CardContent className="grid gap-6 px-4 pb-6">
@@ -180,7 +166,7 @@ export function GeneratorView() {
           disabled={isLoading || !hydrated}
           placeholder="Example: “Announce our spring sale (20% off) for email subscribers only, March 1–7. Warm tone, urgency without being pushy, link in bio.” Add product name, dates, and what you want readers to do."
         />
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           <PlatformSelector
             value={platform}
             onChange={setPlatform}
@@ -189,11 +175,6 @@ export function GeneratorView() {
           <ToneSelector
             value={tone}
             onChange={setTone}
-            disabled={isLoading || !hydrated}
-          />
-          <LanguageSelector
-            value={language}
-            onChange={setLanguage}
             disabled={isLoading || !hydrated}
           />
         </div>
@@ -325,7 +306,6 @@ export function GeneratorView() {
                   idea={idea}
                   platform={platform}
                   tone={tone}
-                  language={language}
                   globalLoading={isLoading}
                 />
               </motion.div>

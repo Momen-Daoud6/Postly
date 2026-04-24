@@ -11,7 +11,7 @@ import {
 const faqs = [
   {
     q: "What is Postly?",
-    a: "Postly is an AI-assisted workspace for drafting social posts. You describe what you want, pick platform, tone, and output language, then get several long-form style variations you can edit and copy.",
+    a: "Postly is an AI-assisted workspace for drafting social posts. You describe what you want, pick platform and tone, then get several long-form style variations you can edit and copy.",
   },
   {
     q: "Which platforms are supported?",

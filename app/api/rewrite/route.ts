@@ -1,7 +1,11 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { buildRewriteMessages } from "@/lib/prompts";
-import { completeJson, parseSingleTextJson } from "@/lib/groq";
+import {
+  completeJson,
+  maxOutputTokensForRewrite,
+  parseSingleTextJson,
+} from "@/lib/groq";
 import { rewriteRequestSchema } from "@/lib/schemas";
 
 export async function POST(req: Request) {
@@ -27,7 +31,10 @@ export async function POST(req: Request) {
 
   try {
     const messages = buildRewriteMessages(parsed.data);
-    const raw = await completeJson({ messages });
+    const raw = await completeJson({
+      messages,
+      max_tokens: maxOutputTokensForRewrite(),
+    });
     const text = parseSingleTextJson(raw);
     return NextResponse.json({ text });
   } catch (e) {
@@ -36,6 +43,12 @@ export async function POST(req: Request) {
       return NextResponse.json(
         { error: err.message || "Rate limited. Try again shortly." },
         { status: 429 },
+      );
+    }
+    if (err.status === 413) {
+      return NextResponse.json(
+        { error: err.message || "Request too large for Groq." },
+        { status: 413 },
       );
     }
     console.error("[rewrite]", e);
